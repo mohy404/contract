@@ -1,201 +1,203 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>عقد تنفيذ أعمال حرفية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 40px auto;
-      padding: 20px;
-      background: #fff;
-      color: #000;
-      font-family: 'Tajawal', sans-serif;
-      max-width: 820px;
-      line-height: 1.6;
-      direction: rtl;
-    }
-    h1 {
-      text-align: center;
-      font-size: 22px;
-      margin-bottom: 20px;
-    }
-    h2 {
-      font-size: 18px;
-      margin-top: 20px;
-    }
-    p, li {
-      margin: 6px 0;
-    }
-    ul {
-      margin: 8px 20px;
-    }
-    .fill {
-      display: inline-block;
-      border-bottom: 1px dashed #000;
-      min-width: 200px;
-      height: 18px;
-    }
-    .section {
-      margin-bottom: 20px;
-    }
-    .signature {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 40px;
-    }
-    .sig {
-      width: 45%;
-    }
-    .notes {
-      border-top: 1px solid #000;
-      margin-top: 30px;
-      padding-top: 10px;
-    }
-    @media print {
-      body { padding: 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASL 12-Week Course</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,sans-serif;background:#f5f5f3;color:#1a1a1a}
+  .top-nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px;position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e5e5;z-index:10}
+  .week-btn{padding:6px 16px;border:1px solid #d0d0d0;border-radius:8px;background:#f5f5f3;color:#555;cursor:pointer;font-size:13px;font-family:inherit}
+  .week-btn:hover{background:#e8e8e8}
+  .week-btn.active{background:#1a73e8;color:#fff;border-color:#1a73e8}
+  .week-section{display:none;padding:20px}
+  .week-section.visible{display:block}
+  .week-title{font-size:20px;font-weight:600;margin-bottom:20px;color:#1a1a1a}
+  .day-block{margin-bottom:32px}
+  .day-title{font-size:14px;font-weight:600;color:#555;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e5e5e5}
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+  .app-card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+  .app-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.12);border-color:#bbb}
+  .app-card .content-wrapper-img{width:100%;height:72px;object-fit:cover;display:block;background:#eee}
+  .app-card span{font-size:12px;padding:6px 8px;text-align:center;color:#1a1a1a;line-height:1.3;word-break:break-word}
+</style>
 </head>
 <body>
-  <h1>🧾 عقد تنفيذ أعمال حرفية</h1>
 
-  <div class="section">
-    <h2>الطرف الأول (العميل):</h2>
-    <p>الاسم: <span class="fill"></span></p>
-    <p>الرقم القومي / الهوية: <span class="fill"></span></p>
-    <p>العنوان: <span class="fill"></span></p>
-    <p>رقم الهاتف: <span class="fill"></span></p>
+<div class="top-nav" id="nav"></div>
+<div id="content"></div>
 
-    <h2>الطرف الثاني (مقدم الخدمة / الحرفي):</h2>
-    <p>الاسم: <span class="fill"></span></p>
-    <p>المهنة:  <span class="fill"></span> (نقاش / نجار / كهربائي / سباك / إلخ)</p> 
-    <p>الرقم القومي / الهوية: <span class="fill"></span></p>
-    <p>رقم الهاتف: <span class="fill"></span></p>
-  </div>
+<script>
+const IMG = "https://assets.codepen.io/3364143/glass.png";
 
-  <div class="section">
-    <h2>البند (1): موضوع العقد</h2>
-    <p>يقوم الطرف الثاني (الحرفي) بتنفيذ الأعمال التالية للطرف الأول (العميل):</p>
-    <p>نوع العمل: <span class="fill" style="width:100%;"></span></p>
-    <p>المكان / الموقع: <span class="fill" style="width:100%;"></span></p>
-    <p>تفاصيل الأعمال المطلوبة:</p>
-    <p>...........................................................................................................</p>
-    <p>...........................................................................................................</p>
-    <p>...........................................................................................................</p>
-  </div>
+const data = [
+  {w:1,days:[
+    {d:1,lesson:"ASL Alphabet (A–M)",words:["A","B","C","D","E","F","G","H","I","J","K","L","M"]},
+    {d:2,lesson:"ASL Alphabet (N–Z)",words:["N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]},
+    {d:3,lesson:"Fingerspelling Practice",words:["Cookie","Father","Blue","Basketball","Dog","School","Morning","Homework","Orange","Horse","Office","Happy","City","Temperature","Bear","Husband","Soup","Friend","Rabbit","Bright","Swim","Direction","Frog","Spicy","Summer","Dolphin","Winter","Today","Clear","Spell your name"]},
+    {d:4,lesson:"Numbers 1–30",words:["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30"]},
+    {d:5,lesson:"Numbers 31–60",words:["31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60"]},
+    {d:6,lesson:"Numbers 61–100",words:["61","62","63","64","65","66","67","68","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100"]},
+    {d:7,lesson:"Greetings",words:["hello","hi","good","morning","afternoon","evening","night","welcome","goodbye","see-you","take-care","how","are","you","me","my","your","name","nice","meet","friend","today","tomorrow","yesterday","now","later","again","please","thanks","sorry"]}
+  ]},
+  {w:2,days:[
+    {d:8,lesson:"Common Phrases & Commands",words:["please","thank-you","sorry","excuse-me","welcome","help","can","cannot","maybe","okay","fine","good","bad","right","wrong","wait","stop","go","come","try","understand","not-understand","know","dont-know","remember","forget","again","repeat","slow","fast"]},
+    {d:9,lesson:"Questions & Answers",words:["who","what","when","where","why","how","which","question","answer","ask","tell","show","explain","think","believe","want","need","like","dont-like","love","hate","choose","decide","important","reason","because","maybe","sure","probably","confused"]},
+    {d:10,lesson:"Family",words:["mother","father","parents","brother","sister","sibling","grandmother","grandfather","aunt","uncle","cousin","family","baby","child","son","daughter","husband","wife","boy","girl","married","divorced","relative","home","house","visit","live","together","care","love"]},
+    {d:11,lesson:"School",words:["school","class","student","teacher","learn","study","read","write","book","paper","test","homework","question","answer","desk","chair","board","pencil","pen","erase","note","exam","grade","pass","fail","college","university","subject","language","education"]},
+    {d:12,lesson:"Food",words:["eat","drink","food","water","hungry","full","breakfast","lunch","dinner","snack","apple","banana","orange","bread","rice","meat","chicken","fish","soup","salad","sweet","sugar","salt","spicy","coffee","tea","milk","juice","cook","restaurant"]},
+    {d:13,lesson:"Emotions",words:["happy","sad","angry","tired","excited","surprised","scared","nervous","calm","proud","shy","confident","confused","bored","interested","curious","hope","worry","stress","relax","love","hate","like","dislike","friendly","kind","mean","funny","serious","laugh"]},
+    {d:14,lesson:"Time",words:["today","tomorrow","yesterday","now","later","soon","early","late","morning","afternoon","evening","night","day","week","month","year","minute","hour","time","before","after","next","past","future","always","sometimes","often","rarely","never","schedule"]}
+  ]},
+  {w:3,days:[
+    {d:15,lesson:"Events",words:["home","house","work","office","store","market","school","hospital","clinic","restaurant","park","beach","city","town","street","road","building","room","kitchen","bedroom","bathroom","library","bank","church","gym","airport","bus","train","station","hotel"]},
+    {d:16,lesson:"Actions",words:["go","come","stop","look","watch","see","take","give","open","close","push","pull","walk","run","jump","sit","stand","turn","move","hold","drop","carry","throw","catch","start","finish","build","fix","clean","work"]},
+    {d:17,lesson:"Animals",words:["dog","cat","bird","fish","horse","cow","pig","sheep","goat","duck","chicken","rabbit","mouse","lion","tiger","bear","elephant","monkey","zebra","giraffe","snake","frog","turtle","whale","shark","dolphin","octopus","spider","ant","butterfly"]},
+    {d:18,lesson:"Colors",words:["red","blue","green","yellow","orange","purple","pink","brown","black","white","gray","gold","silver","dark","light","bright","color","rainbow","clear","pale","deep","neon","pastel","navy","maroon","teal","turquoise","beige","ivory","crimson"]},
+    {d:19,lesson:"Weather",words:["sun","rain","wind","hot","cold","warm","cool","cloud","storm","snow","ice","fog","weather","temperature","humid","dry","thunder","lightning","breeze","flood","tornado","hurricane","forecast","season","spring","summer","autumn","winter","sunrise","sunset"]},
+    {d:20,lesson:"Activities",words:["read","play","watch","draw","music","sing","dance","paint","cook","bake","travel","camp","fish","hike","swim","run","exercise","yoga","game","video","photography","garden","collect","build","write","blog","learn","study","teach","practice"]},
+    {d:21,lesson:"Directions",words:["left","right","straight","near","far","up","down","inside","outside","here","there","forward","back","north","south","east","west","corner","cross","road","map","direction","turn","arrive","leave","enter","exit","follow","lead","path"]}
+  ]},
+  {w:4,days:[
+    {d:22,lesson:"Transportation",words:["car","bus","train","airplane","bicycle","motorcycle","taxi","subway","truck","van","drive","ride","stop","go","travel","road","street","highway","traffic","parking","gas","station","accident","speed","slow","turn","left","right","arrive","depart"]},
+    {d:23,lesson:"Fruits",words:["apple","banana","orange","grape","strawberry","blueberry","raspberry","watermelon","melon","peach","pear","pineapple","mango","lemon","lime","cherry","kiwi","plum","coconut","avocado","papaya","fig","pomegranate","apricot","grapefruit","fruit","fresh","ripe","slice","juice"]},
+    {d:24,lesson:"Vegetables",words:["carrot","broccoli","cabbage","lettuce","spinach","tomato","cucumber","onion","garlic","potato","sweet potato","corn","peas","green beans","mushroom","pepper","eggplant","zucchini","squash","pumpkin","radish","beet","celery","kale","vegetable","chop","salad","fresh","cook","healthy"]},
+    {d:25,lesson:"Drinks",words:["water","coffee","tea","milk","juice","soda","smoothie","lemonade","hot chocolate","drink","cup","glass","bottle","straw","ice","cold","hot","sweet","refill","pour","sip","thirsty","refresh","caffeine","sugar","cream","stir","mug","kettle","beverage"]},
+    {d:26,lesson:"Kitchen Items",words:["plate","bowl","cup","glass","spoon","fork","knife","napkin","pot","pan","stove","oven","microwave","fridge","freezer","sink","faucet","cutting board","blender","toaster","kettle","ladle","spatula","tray","container","lid","towel","cabinet","drawer","kitchen"]},
+    {d:27,lesson:"Cooking",words:["cook","bake","fry","boil","grill","roast","steam","chop","slice","dice","mix","stir","pour","season","taste","serve","plate","wash","peel","grate","measure","add","remove","heat","cool","prepare","recipe","kitchen","food","meal"]},
+    {d:28,lesson:"Restaurant",words:["restaurant","menu","order","waiter","waitress","table","chair","bill","tip","check","customer","reservation","special","appetizer","entree","dessert","drink","water","refill","napkin","fork","knife","spoon","plate","hungry","full","delicious","service","pay","leave"]}
+  ]},
+  {w:5,days:[
+    {d:29,lesson:"Morning Routine",words:["wake up","alarm","morning","brush","teeth","shower","soap","shampoo","towel","dress","shirt","pants","socks","shoes","mirror","hair","comb","breakfast","coffee","leave","door","keys","bag","work","school","drive","bus","start","early","ready"]},
+    {d:30,lesson:"Night Routine",words:["evening","dinner","relax","couch","TV","watch","phone","text","read","book","shower","brush teeth","pajamas","bed","blanket","pillow","sleep","dream","tired","dark","light","quiet","alarm","tomorrow","rest","goodnight","relax","stretch","breathe","sleep"]},
+    {d:31,lesson:"Cleaning",words:["clean","dirty","wash","wipe","sweep","mop","vacuum","dust","trash","garbage","recycle","laundry","clothes","washer","dryer","detergent","fold","iron","organize","tidy","room","kitchen","bathroom","floor","table","sink","window","sponge","bucket","fresh"]},
+    {d:32,lesson:"Shopping",words:["buy","shop","store","mall","money","cash","card","pay","price","cheap","expensive","sale","discount","receipt","bag","basket","cart","cashier","change","return","exchange","size","color","brand","product","customer","line","wait","open","close"]},
+    {d:33,lesson:"Technology",words:["phone","smartphone","computer","laptop","tablet","internet","wifi","email","text","message","video","camera","photo","app","download","upload","password","login","screen","keyboard","mouse","charger","battery","cable","speaker","headphones","microphone","update","cloud","storage"]},
+    {d:34,lesson:"Positive Feelings",words:["love","joy","peace","hope","kindness","gratitude","confidence","courage","proud","calm","relaxed","happy","smile","laugh","support","trust","friendship","care","comfort","inspire","motivate","encourage","respect","admire","appreciate","celebrate","success","achieve","dream","believe"]}
+  ]},
+  {w:6,days:[
+    {d:35,lesson:"Negative Feelings",words:["anger","sadness","fear","worry","stress","frustration","jealousy","loneliness","disappointment","guilt","shame","regret","doubt","confusion","tired","bored","annoyed","upset","panic","pressure","nervous","hurt","grief","pain","hate","ignore","reject","argue","complain","blame"]},
+    {d:36,lesson:"Conversation",words:["talk","sign","ask","answer","explain","understand","repeat","slow","fast","question","conversation","discuss","share","listen","watch","respond","clarify","describe","comment","idea","opinion","statement","story","information","message","communicate","language","gesture","expression","dialogue"]},
+    {d:37,lesson:"Agreement & Disagreement",words:["yes","no","maybe","agree","disagree","correct","wrong","sure","okay","fine","accept","reject","approve","deny","doubt","confirm","promise","support","oppose","argue","debate","reason","decision","choice","option","consider","discuss","settle","compromise","result"]},
+    {d:38,lesson:"Giving Opinions",words:["think","believe","feel","prefer","favorite","like","dislike","love","hate","agree","disagree","opinion","suggest","recommend","choose","decide","compare","difference","same","better","worse","best","worst","reason","explain","point","argument","example","perspective","conclusion"]},
+    {d:39,lesson:"Office",words:["office","boss","coworker","meeting","work","project","deadline","email","report","schedule","appointment","task","team","manager","company","business","job","career","promotion","salary","break","lunch","desk","computer","printer","file","document","plan","goal","success"]},
+    {d:40,lesson:"Jobs",words:["doctor","nurse","teacher","police","firefighter","driver","chef","artist","engineer","trainer","lawyer","dentist","mechanic","farmer","pilot","actor","singer","dancer","writer","photographer","designer","scientist","programmer","builder","cashier","barber","plumber","electrician","judge","soldier"]}
+  ]},
+  {w:7,days:[
+    {d:41,lesson:"Body Parts",words:["head","face","eyes","ears","nose","mouth","lips","teeth","tongue","neck","shoulder","arm","elbow","hand","finger","chest","stomach","back","waist","hip","leg","knee","ankle","foot","toe","skin","bone","muscle","brain","heart"]},
+    {d:42,lesson:"Health",words:["sick","healthy","doctor","nurse","medicine","hospital","pain","fever","cough","cold","flu","headache","stomachache","injury","bandage","rest","sleep","exercise","diet","vitamins","treatment","surgery","recovery","patient","appointment","clinic","checkup","emergency","ambulance","heal"]},
+    {d:43,lesson:"Exercise",words:["run","walk","jog","jump","lift","push","pull","stretch","squat","plank","workout","train","fitness","gym","sweat","strong","strength","endurance","speed","balance","energy","warmup","cooldown","breathe","rest","repeat","practice","progress","challenge","improve"]},
+    {d:44,lesson:"Nature",words:["tree","flower","grass","leaf","plant","forest","jungle","river","lake","ocean","mountain","hill","valley","desert","island","beach","sand","rock","sky","cloud","sun","moon","star","earth","nature","environment","wildlife","ecosystem","landscape","scenery"]},
+    {d:45,lesson:"Seasons",words:["spring","summer","fall","winter","season","change","temperature","weather","bloom","grow","harvest","snow","ice","heat","rain","leaves","flowers","sun","wind","cold","warm","year","calendar","nature","climate","cycle","transition","outdoor","daylight","night"]},
+    {d:46,lesson:"Travel",words:["travel","trip","vacation","journey","explore","map","guide","luggage","suitcase","passport","ticket","airport","airplane","flight","hotel","hostel","taxi","bus","train","station","destination","adventure","route","tour","visitor","tourist","camera","photo","memory","reservation"]},
+    {d:47,lesson:"Hotel",words:["hotel","room","key","card","check-in","check-out","reservation","guest","bed","pillow","blanket","bathroom","shower","towel","soap","service","lobby","elevator","floor","window","view","breakfast","restaurant","staff","clean","stay","night","bill","pay","leave"]}
+  ]},
+  {w:8,days:[
+    {d:48,lesson:"Friendship",words:["friend","best-friend","support","trust","help","share","laugh","smile","together","hangout","talk","listen","advice","care","kindness","loyalty","honesty","respect","comfort","fun","joke","memory","visit","invite","welcome","enjoy","celebrate","appreciate","teamwork","connection"]},
+    {d:49,lesson:"Relationships",words:["date","love","boyfriend","girlfriend","partner","kiss","hug","hold-hands","relationship","romantic","attraction","admire","compliment","care","trust","commitment","promise","heart","emotion","passion","together","support","respect","loyalty","honesty","anniversary","marriage","proposal","wedding","family"]},
+    {d:50,lesson:"Conflict",words:["argue","fight","disagreement","problem","issue","solution","discuss","calm","forgive","apologize","respect","listen","explain","compromise","decision","settle","peace","understanding","patience","emotion","frustration","anger","resolve","fix","improve","trust","repair","relationship","learn","move-on"]},
+    {d:51,lesson:"Calendar",words:["monday","tuesday","wednesday","thursday","friday","saturday","sunday","january","february","march","april","may","june","july","august","september","october","november","december","week","month","year","holiday","birthday","anniversary","event","meeting","appointment","schedule","reminder"]},
+    {d:52,lesson:"Size",words:["big","small","huge","tiny","tall","short","wide","narrow","thick","thin","large","little","giant","mini","long","brief","heavy","light","deep","shallow","expand","shrink","grow","reduce","measure","compare","scale","size","dimension","proportion"]},
+    {d:53,lesson:"Shapes",words:["circle","square","triangle","rectangle","oval","diamond","star","heart","line","curve","straight","angle","corner","edge","round","flat","solid","shape","form","pattern","design","structure","frame","outline","figure","geometry","symmetry","balance","center","border"]},
+    {d:54,lesson:"Texture",words:["soft","hard","rough","smooth","sticky","slippery","wet","dry","fluffy","solid","grainy","silky","bumpy","sharp","dull","flexible","stiff","warm","cool","icy","sandy","muddy","oily","dusty","clean","polished","scratchy","rubbery","delicate","firm"]}
+  ]},
+  {w:9,days:[
+    {d:55,lesson:"Storytelling",words:["story","character","plot","beginning","middle","end","scene","action","describe","imagine","remember","past","present","future","narrator","dialogue","emotion","conflict","climax","resolution","theme","message","lesson","detail","event","timeline","create","tell","listen","share"]},
+    {d:56,lesson:"Debate",words:["debate","argue","claim","proof","reason","evidence","example","explain","point","counterpoint","defend","challenge","question","answer","discuss","idea","opinion","logic","fact","perspective","viewpoint","conclusion","decision","compare","contrast","analyze","think","respond","result","solution"]},
+    {d:57,lesson:"Deaf Identity",words:["deaf","hearing","hard-of-hearing","sign-language","interpreter","culture","identity","community","pride","access","inclusion","equality","communication","visual","language","tradition","history","experience","respect","support","awareness","connection","education","empowerment","representation","advocacy","diversity","unity","language-rights","accessibility"]},
+    {d:58,lesson:"Meeting Someone",words:["meet","name","introduce","nice","welcome","where","from","age","job","hobby","friend","family","talk","conversation","question","answer","smile","greet","handshake","wave","hello","goodbye","repeat","understand","share","connect","enjoy","welcome","listen","respect"]},
+    {d:59,lesson:"Small Talk",words:["weather","weekend","plans","busy","relax","work","family","news","hobby","travel","movie","food","restaurant","music","sports","game","read","watch","listen","visit","trip","enjoy","fun","interesting","exciting","boring","conversation","laugh","story","goodbye"]},
+    {d:60,lesson:"Compliments",words:["beautiful","handsome","smart","talented","strong","kind","amazing","cool","impressive","proud","great-job","well-done","awesome","wonderful","excellent","brilliant","creative","thoughtful","helpful","friendly","generous","honest","stylish","confident","charming","inspiring","positive","respectful","admirable","outstanding"]},
+    {d:61,lesson:"Movies",words:["movie","film","actor","actress","director","scene","story","script","watch","theater","ticket","screen","camera","action","drama","comedy","romance","horror","animation","documentary","series","episode","trailer","review","favorite","popcorn","audience","sound","music","ending"]}
+  ]},
+  {w:10,days:[
+    {d:62,lesson:"Music",words:["music","song","singer","band","dance","rhythm","beat","melody","harmony","instrument","guitar","piano","drum","violin","microphone","concert","stage","performance","listen","loud","soft","tempo","tune","lyrics","album","record","artist","voice","clap","cheer"]},
+    {d:63,lesson:"Hobbies",words:["draw","paint","read","write","cook","bake","travel","fish","garden","hike","swim","run","bike","play","game","chess","puzzle","photography","music","dance","collect","build","design","craft","explore","learn","relax","enjoy","practice","hobby"]},
+    {d:64,lesson:"Character Traits",words:["kindness","courage","honesty","loyalty","respect","patience","discipline","responsibility","leadership","teamwork","empathy","generosity","integrity","humility","determination","perseverance","ambition","wisdom","fairness","gratitude","optimism","creativity","focus","passion","resilience","trustworthiness","dedication","independence","cooperation","maturity"]},
+    {d:65,lesson:"Life Goals",words:["goal","dream","future","success","plan","achieve","improve","learn","grow","focus","motivation","purpose","direction","ambition","vision","opportunity","progress","challenge","effort","discipline","commitment","action","result","accomplishment","milestone","journey","passion","determination","belief","hope"]},
+    {d:66,lesson:"Motivation",words:["try","effort","practice","strong","believe","determination","courage","challenge","overcome","persist","continue","improve","progress","succeed","confidence","focus","energy","drive","inspire","motivate","encourage","support","positive","mindset","discipline","patience","resilience","dedication","goal","achievement"]},
+    {d:67,lesson:"Money",words:["money","earn","spend","save","invest","budget","pay","bill","debt","income","bank","account","card","cash","loan","interest","profit","loss","salary","wage","price","cost","expensive","cheap","purchase","sell","trade","economy","finance","business"]},
+    {d:68,lesson:"Emergencies",words:["help","emergency","police","fire","danger","call","safe","accident","hurt","rescue","ambulance","hospital","injury","warning","alarm","protect","safety","risk","respond","assist","save","alert","crisis","urgent","support","first-aid","doctor","nurse","recover","panic"]}
+  ]},
+  {w:11,days:[
+    {d:69,lesson:"Community",words:["neighbor","community","volunteer","help","support","event","meeting","group","service","care","connection","friendship","cooperation","unity","respect","diversity","inclusion","share","together","organization","leader","member","activity","program","outreach","participate","welcome","celebrate","gather","contribute"]},
+    {d:70,lesson:"Special Events",words:["party","celebration","wedding","birthday","festival","gathering","invite","host","guest","decorate","music","dance","cake","food","drink","gift","surprise","laugh","fun","memory","photo","speech","toast","tradition","family","friends","enjoy","night","event","celebrate"]},
+    {d:71,lesson:"Pronouns",words:["I","you","he","she","we","they","me","him","her","us","them","mine","yours","his","hers","ours","theirs","myself","yourself","himself","herself","ourselves","themselves","someone","everyone","nobody","anybody","person","people","group"]},
+    {d:72,lesson:"Describing People",words:["tall","short","young","old","big","small","thin","fat","strong","weak","handsome","beautiful","pretty","cute","friendly","rude","funny","serious","smart","silly","quiet","loud","shy","confident","brave","calm","nervous","kind","mean","polite"]},
+    {d:73,lesson:"Clothing",words:["shirt","pants","shorts","jacket","coat","sweater","hoodie","dress","skirt","jeans","suit","uniform","belt","button","zipper","pocket","sleeve","collar","fabric","cotton","silk","wool","leather","wear","change","laundry","dirty","clean","fit","size"]},
+    {d:74,lesson:"Shoes & Accessories",words:["shoes","sneakers","boots","sandals","heels","slippers","socks","hat","cap","scarf","gloves","watch","bracelet","necklace","ring","earrings","sunglasses","backpack","purse","wallet","bag","belt","tie","umbrella","accessory","carry","wear","remove","style","fashion"]},
+    {d:75,lesson:"Household Items",words:["table","chair","couch","bed","lamp","light","fan","clock","mirror","shelf","cabinet","drawer","rug","curtain","pillow","blanket","basket","box","container","remote","television","radio","speaker","charger","battery","plug","outlet","switch","tool","object"]}
+  ]},
+  {w:12,days:[
+    {d:76,lesson:"Rooms in a House",words:["house","room","kitchen","bathroom","bedroom","living room","dining room","garage","hallway","basement","attic","closet","door","window","floor","ceiling","stairs","balcony","porch","yard","garden","fence","roof","wall","inside","outside","entrance","exit","corner","space"]},
+    {d:77,lesson:"Furniture",words:["bed","couch","sofa","chair","table","desk","shelf","cabinet","dresser","nightstand","stool","bench","recliner","mattress","pillow","blanket","cushion","lamp","mirror","wardrobe","drawer","closet","stand","rack","furniture","wood","metal","plastic","design","comfort"]},
+    {d:78,lesson:"Vehicles",words:["car","truck","bus","train","airplane","helicopter","motorcycle","scooter","bicycle","taxi","subway","van","boat","ship","ferry","ambulance","police car","fire truck","tractor","trailer","engine","wheel","tire","driver","passenger","seat","fuel","brake","speed","travel"]},
+    {d:79,lesson:"Sports",words:["soccer","basketball","baseball","football","tennis","volleyball","golf","hockey","boxing","wrestling","swimming","running","cycling","skiing","skating","surfing","bowling","badminton","karate","yoga","exercise","coach","player","team","score","win","lose","practice","game","competition"]},
+    {d:80,lesson:"Internet & Social Media",words:["website","browser","search","link","page","profile","username","password","login","post","comment","like","share","follow","unfollow","message","chat","notification","upload","download","video","photo","stream","online","offline","network","privacy","account","settings","hashtag"]},
+    {d:81,lesson:"Video Games",words:["player","level","score","point","win","lose","team","opponent","controller","console","computer","multiplayer","single-player","mission","challenge","map","character","avatar","weapon","shield","power-up","speed","jump","run","fight","strategy","practice","victory","battle","skill"]},
+    {d:82,lesson:"Photography",words:["photo","picture","image","lens","zoom","focus","flash","light","shadow","angle","frame","capture","shoot","edit","filter","portrait","landscape","background","foreground","subject","tripod","memory","gallery","album","print","digital","photographer","snapshot","moment","panorama"]},
+    {d:83,lesson:"Art & Creativity",words:["artist","draw","sketch","paint","color","brush","canvas","design","create","imagination","idea","inspiration","creative","style","pattern","shape","line","shade","texture","sculpture","craft","project","gallery","exhibit","masterpiece","detail","express","vision","talent","exhibition"]},
+    {d:84,lesson:"Pets",words:["dog","cat","puppy","kitten","fish","bird","hamster","rabbit","turtle","cage","tank","leash","collar","bowl","food","water","feed","walk","play","train","trick","clean","brush","vet","healthy","sick","friendly","loyal","companion","rescue"]},
+    {d:85,lesson:"Festivals & Cultural Celebrations",words:["culture","tradition","celebration","parade","costume","music","dance","food","decorate","lights","fireworks","stage","performance","crowd","gathering","ceremony","heritage","holiday","family","community","joy","colorful","event","drum","song","mask","street","memory","fun","ritual"]},
+    {d:86,lesson:"Environment & Recycling",words:["earth","nature","recycle","reuse","reduce","trash","garbage","plastic","paper","glass","metal","bin","waste","pollution","clean","energy","solar","wind","water","protect","save","forest","tree","ocean","animal","climate","green","planet","future","renewable"]},
+    {d:87,lesson:"Space & Planets",words:["space","planet","star","sun","moon","earth","mars","jupiter","saturn","mercury","venus","neptune","uranus","galaxy","universe","astronaut","rocket","spaceship","launch","orbit","gravity","telescope","comet","asteroid","meteor","satellite","mission","explore","science","discovery"]}
+  ]}
+];
 
-  <div class="section">
-    <h2>البند (2): مدة التنفيذ</h2>
-    <p>تبدأ الأعمال في تاريخ: ____ / ____ / ______</p>
-    <p>ويتم الانتهاء منها في أو قبل تاريخ: ____ / ____ / ______</p>
-    <p>ويجوز تمديد المدة إذا وُجدت ظروف خارجة عن الإرادة (انقطاع مواد، ظروف جوية، إلخ) بعد إخطار الطرف الأول.</p>
-  </div>
+const nav = document.getElementById('nav');
+const content = document.getElementById('content');
 
-  <div class="section">
-    <h2>البند (3): المقابل المالي وطريقة الدفع</h2>
-    <p>القيمة الإجمالية للأعمال: (..................... جنيه / ريال)</p>
-    <p>يتم السداد على 3 مراحل:</p>
-    <ul>
-      <li>دفعة أولى (عند الاتفاق وبدء العمل): ....................</li>
-      <li>دفعة ثانية (عند إنجاز نصف العمل تقريبًا): ....................</li>
-      <li>دفعة أخيرة (عند التسليم الكامل): ....................</li>
-    </ul>
-    <p>ويتم الدفع نقدًا أو عبر وسيلة تحويل يتفق عليها الطرفان.
-ولا يلتزم الحرفي بتسليم العمل النهائي إلا بعد استلام كامل المبلغ.</p>
-  </div>
+data.forEach((wk, wi) => {
+  const btn = document.createElement('button');
+  btn.className = 'week-btn' + (wi === 0 ? ' active' : '');
+  btn.textContent = 'Week ' + wk.w;
+  btn.onclick = () => {
+    document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.week-section').forEach(s => s.classList.remove('visible'));
+    document.getElementById('week-' + wk.w).classList.add('visible');
+  };
+  nav.appendChild(btn);
 
-  <div class="section">
-    <h2>البند (4): التزامات الطرفين</h2>
-    <p><strong>أولاً – التزامات الطرف الثاني (الحرفي):</strong></p>
-    <ul>
-      <li>تنفيذ العمل بدقة وجودة عالية باستخدام خامات متفق عليها.</li>
-      <li>الالتزام بالمواعيد المحددة قدر الإمكان.</li>
-      <li>الحفاظ على نظافة المكان أثناء وبعد التنفيذ.</li>
-      <li>عدم مغادرة الموقع دون علم الطرف الأول إذا كان العمل لم يكتمل.</li>
-      <li>إصلاح أي عيوب تظهر خلال فترة التجربة المتفق عليها إن وُجدت.</li>
-    </ul>
-    <p><strong>ثانيًا – التزامات الطرف الأول (العميل):</strong></p>
-    <ul>
-      <li>توفير موقع العمل بشكل مناسب ومهيأ للتنفيذ.</li>
-      <li>تسليم الدفعات في مواعيدها المحددة.</li>
-      <li>توفير الكهرباء والمياه أو الأدوات اللازمة إن كانت من مسؤوليته.</li>
-      <li>عدم إدخال أي تعديلات جوهرية بعد بدء العمل إلا باتفاق جديد.</li>
-    </ul>
-  </div>
+  const sec = document.createElement('div');
+  sec.className = 'week-section' + (wi === 0 ? ' visible' : '');
+  sec.id = 'week-' + wk.w;
 
-  <div class="section">
-    <h2>البند (5): المواد والخامات</h2>
-    <p>يتم الاتفاق على من يتحمل تكلفة المواد والخامات قبل بدء العمل:</p>
-    <ul>
-      <li>☐ الطرف الأول (العميل)</li>
-      <li>☐ الطرف الثاني (الحرفي)</li>
-      <li>☐ مشترك بين الطرفين بنسبة ............</li>
-    </ul>
-    <p>ويجب تحديد نوع وجودة المواد كتابةً أو بالصور لتجنب أي خلاف لاحق.</p>
-  </div>
+  const wt = document.createElement('div');
+  wt.className = 'week-title';
+  wt.textContent = 'Week ' + wk.w;
+  sec.appendChild(wt);
 
-  <div class="section">
-    <h2>البند (6): الضمان</h2>
-    <p>يضمن الطرف الثاني جودة العمل لمدة ................ من تاريخ التسليم النهائي،
-ويتعهد بإصلاح أي خلل ناتج عن سوء تنفيذ وليس عن سوء استخدام من العميل.</p>
-</div>
+  wk.days.forEach(day => {
+    const block = document.createElement('div');
+    block.className = 'day-block';
 
-  <div class="section">
-    <h2>البند (7): الإنهاء أو فسخ العقد</h2>
-    <p>في حال توقف العمل دون مبرر من أحد الطرفين، يحق للطرف الآخر إنهاء العقد مع:</p>
-    <ul>
-      <li>احتساب ما تم إنجازه حتى لحظة الفسخ.</li>
-      <li>خصم ما يعادل الأضرار الناتجة عن التأخير أو الإهمال إن وُجدت.</li>
-    </ul>
-  </div>
+    const dt = document.createElement('div');
+    dt.className = 'day-title';
+    dt.textContent = 'Day ' + day.d + ' — ' + day.lesson;
+    block.appendChild(dt);
 
-  <div class="section">
-    <h2>البند (8): حل النزاعات</h2>
-    <p>في حال وجود خلاف، يتم أولًا محاولة حله وديًا، وإن تعذر، تُحال المسألة إلى الجهات المختصة أو محكم محايد يختاره الطرفان.</p>
-  </div>
+    const grid = document.createElement('div');
+    grid.className = 'cards-grid';
 
-  <div class="section">
-    <h2>البند (9): أحكام عامة</h2>
-    <ul>
-      <li>لا يجوز لأي طرف تعديل بنود العقد إلا بموافقة الطرف الآخر.</li>
-      <li>يلتزم الطرفان بالتعامل باحترام وتعاون كامل طوال فترة التنفيذ.</li>
-     <li>هذا العقد يمثل كامل الاتفاق بين الطرفين ويلغي أي تفاهمات سابقة شفوية أو كتابية.</li>
-    </ul>
-  </div>
+    day.words.forEach(word => {
+      const url = 'https://www.youtube.com/results?search_query=ASL+sign+' + encodeURIComponent(word);
+      const a = document.createElement('a');
+      a.className = 'app-card';
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = '<img class="content-wrapper-img" src="' + IMG + '" alt="' + word + ' ASL sign"><span>' + word + '</span>';
+      grid.appendChild(a);
+    });
 
-  <div class="signature">
-    <div class="sig">
-      <h3>الطرف الأول (العميل)</h3>
-      <p>الاسم: <span class="fill"></span></p>
-      <p>التوقيع: <span class="fill"></span></p>
-      <p>التاريخ: ____ / ____ / ______</p>
-    </div>
-    <div class="sig">
-      <h3>الطرف الثاني (الحرفي)</h3>
-      <p>الاسم: <span class="fill"></span></p>
-      <p>التوقيع: <span class="fill"></span></p>
-      <p>التاريخ: ____ / ____ / ______</p>
-    </div>
-  </div>
+    block.appendChild(grid);
+    sec.appendChild(block);
+  });
 
-  <div class="notes">
-    <h2>🔧 إرشادات مهمة للطرفين</h2>
-    <p><strong>🧍‍♂️ للعميل:</strong></p>
-    <ul>
-      <li>لا تدفع المبلغ كاملًا قبل استلام العمل النهائي.</li>
-      <li>التقط صورًا قبل وبعد العمل لإثبات الحالة.</li>
-      <li>اكتب نوع الخامات المطلوبة بوضوح.</li>
-      <li>لا تُغير المطلوب أثناء التنفيذ دون اتفاق.</li>
-    </ul>
-    <p><strong>🔨 للحرفي:</strong></p>
-    <ul>
-      <li>لا تبدأ العمل قبل استلام عربون البداية.</li>
-      <li>التزم بالنظافة والاحترام داخل موقع العمل.</li>
-      <li>صوّر مراحل العمل لتوثيق جهدك.</li>
-      <li>لا تستخدم مواد أقل جودة من المتفق عليها حتى لا تُتهم بالغش.</li>
-    </ul>
-  </div>
+  content.appendChild(sec);
+});
+</script>
 </body>
 </html>
